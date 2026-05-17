@@ -1,0 +1,271 @@
+<!-- <div class="container">
+    <form [formGroup]="competitionForm" (ngSubmit)="onSubmit()">
+        <input formControlName="title" placeholder="Title" class="form-control mb-2" />
+        <textarea formControlName="description" placeholder="Description" class="form-control mb-2"></textarea>
+
+        <input type="date" formControlName="startDate" class="form-control mb-2" />
+        <input type="date" formControlName="endDate" class="form-control mb-2" />
+
+        <select formControlName="status" class="form-control mb-2">
+            <option value="Upcoming">Upcoming</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <button type="submit" class="btn btn-success">
+            {{ editIndex === null ? "Save" : "Update" }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()" *ngIf="editIndex !== null">
+            Cancel
+        </button>
+    </form>
+
+    <hr />
+
+    <table *ngIf="competitionList.length > 0" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                @if(competitionList.length>0){
+                <th>Actions</th>
+                }
+                
+            </tr>
+        </thead>
+        <tbody>
+            @for(comp of competitionList;track comp.id){
+            <tr>
+                <td>{{ comp["id"] }}</td>
+                <td>{{ comp.title }}</td>
+                <td>{{ comp.startDate }}</td>
+                <td>{{ comp.endDate }}</td>
+                <td>{{ comp.status }}</td>
+
+                @if(competitionList.length>0){}
+                <td>
+                    <button class="btn btn-sm btn-primary" (click)="onEdit(comp)">
+                        Edit
+                    </button>
+                    <button class="btn btn-sm btn-danger" (click)="onDelete(comp.id!)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div> -->
+
+
+<!-- <div class="container mt-5">
+    <h2 class="text-center mb-4">Competition Management</h2>
+
+    
+    <form [formGroup]="competitionForm" (ngSubmit)="onSubmit()" class="mb-5">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Title</label><small class="text-danger">*</small>
+                <input type="text" class="form-control" formControlName="title" placeholder="Enter title" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Status</label><small class="text-danger">*</small>
+                <select class="form-select" formControlName="status" required>
+                    <option value="" disabled>Select status</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Start Date</label><small class="text-danger">*</small>
+                <input type="date" class="form-control" formControlName="startDate" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">End Date</label><small class="text-danger">*</small>
+                <input type="date" class="form-control" formControlName="endDate" required>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" for="desc">Description</label><small class="text-danger">*</small>
+                <textarea id="desc" rows="3" class="form-control" formControlName="description"
+                    placeholder="Enter description"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Choose file (only .jpg, .jpeg, .png)</label><small class="text-danger">*</small>
+                <input type="file" (change)="onFileSelected($event)" id="image" accept=".jpg,.jpeg,.png"
+                    class="form-control" />
+               
+                <div class="mt-1 text-muted">
+                    {{ selectedFile?.name || existingFileName || 'No file chosen' }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success me-2">
+                {{ editIndex === null ? 'Save' : 'Update' }}
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="cancelEdit()" *ngIf="editIndex !== null">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+
+   
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle" *ngIf="competitionList.length > 0">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th *ngIf="competitionList.length > 0">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let comp of competitionList; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                        <img [src]="comp.image" [alt]="comp.title" width="100" height="50" 
+                        style="object-fit: cover; border-radius: 4px;" loading="lazy">
+                    </td>
+                    <td>{{ comp.title }}</td>
+                    <td>{{ comp.description }}</td>
+                    <td>{{ comp.startDate }}</td>
+                    <td>{{ comp.endDate }}</td>
+                    <td>{{ comp.status }}</td>
+                    <td class="d-flex justify-content-center align-items-center gap-2">
+                        <button class="btn btn-primary btn-sm w-100" (click)="onEdit(comp)">Edit</button>
+                        <button class="btn btn-danger btn-sm w-100" (click)="onDelete(comp.id!)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div *ngIf="competitionList.length === 0" class="alert alert-info text-center">
+            No competition records found.
+        </div>
+    </div>
+</div> -->
+
+
+
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Competition Management</h2>
+
+  <!-- Competition Form -->
+  <form [formGroup]="competitionForm" (ngSubmit)="onSubmit()" class="mb-5">
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <label class="form-label">Title <small class="text-danger">*</small></label>
+        <input type="text" class="form-control" formControlName="title" placeholder="Enter title" required>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label class="form-label">Status <small class="text-danger">*</small></label>
+        <select class="form-select" formControlName="status" required>
+          <option value="" disabled>Select status</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label class="form-label">Start Date <small class="text-danger">*</small></label>
+        <input type="date" class="form-control" formControlName="startDate" required>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label class="form-label">End Date <small class="text-danger">*</small></label>
+        <input type="date" class="form-control" formControlName="endDate" required>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label" for="desc">Description <small class="text-danger">*</small></label>
+        <textarea id="desc" rows="3" class="form-control" formControlName="description" placeholder="Enter description"></textarea>
+      </div>
+
+      <div class="col-12">
+        <label for="image" class="form-label">Choose file (only .jpg, .jpeg, .png)
+          <small class="text-danger">*</small>
+        </label>
+        <input type="file" (change)="onFileSelected($event)" id="image" accept=".jpg,.jpeg,.png" class="form-control" />
+        <div class="mt-1 text-muted">
+          {{ selectedFile?.name || existingFileName || 'No file chosen' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 d-flex flex-wrap gap-2">
+      <button type="submit" class="btn btn-success">
+        {{ editIndex === null ? 'Save' : 'Update' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancelEdit()" *ngIf="editIndex !== null">
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <!-- Competition List Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped text-center align-middle" *ngIf="competitionList.length > 0">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let comp of competitionList; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <img
+              [src]="comp.image"
+              [alt]="comp.title"
+              class="img-fluid rounded"
+              style="max-width: 100px; object-fit: cover;"
+              loading="lazy"
+            />
+          </td>
+          <td>{{ comp.title }}</td>
+          <td>{{ comp.description }}</td>
+          <td>{{ comp.startDate }}</td>
+          <td>{{ comp.endDate }}</td>
+          <td>{{ comp.status }}</td>
+          <td>
+            <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-2">
+              <button class="btn btn-primary btn-sm w-100" (click)="onEdit(comp)">Edit</button>
+              <button class="btn btn-danger btn-sm w-100" (click)="onDelete(comp.id!)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- If no data -->
+    <div *ngIf="competitionList.length === 0" class="alert alert-info text-center">
+      No competition records found.
+    </div>
+  </div>
+</div>
